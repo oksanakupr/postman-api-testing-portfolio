@@ -1,0 +1,24 @@
+$kind: http-request
+url: https://api.restful-api.dev/collections/qa-portfolio/objects/{{object_id}}
+method: DELETE
+headers:
+  x-api-key: "{{api_key}}"
+auth:
+  type: inherit
+  credentials:
+    id: 1140bf8d-3ace-4c5d-856a-75a02bb8b0d6
+scripts:
+  - type: afterResponse
+    code: |-
+      const jsonData = pm.response.json();
+      const savedObjectId = pm.collectionVariables.get("object_id");
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Deletion message contains correct object ID", function () {
+          pm.expect(jsonData.message).to.include(savedObjectId);
+      });
+    language: text/javascript
+order: 4455500716063945

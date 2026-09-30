@@ -1,0 +1,28 @@
+$kind: http-request
+url: https://api.restful-api.dev/collections/qa-portfolio/objects/this-id-does-not-exist
+method: GET
+headers:
+  x-api-key: "{{api_key}}"
+body:
+  type: json
+  content: ""
+auth:
+  type: inherit
+  credentials:
+    id: 1140bf8d-3ace-4c5d-856a-75a02bb8b0d6
+scripts:
+  - type: afterResponse
+    code: |-
+      const jsonData = pm.response.json();
+
+      pm.test("Status code is 404", function () {
+          pm.response.to.have.status(404);
+      });
+      pm.test("Response contains error message", function () {
+          pm.expect(jsonData).to.have.property("error");
+      });
+      pm.test("Error message is correct", function () {     
+          pm.expect(jsonData.error).to.include("was not found");
+      });
+    language: text/javascript
+order: 1790681922965

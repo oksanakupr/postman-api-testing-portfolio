@@ -1,0 +1,55 @@
+$kind: http-request
+url: https://api.restful-api.dev/collections/qa-portfolio/objects
+method: POST
+headers:
+  x-api-key: "{{api_key}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "QA Test Laptop",
+      "data": {
+        "year": 2026,
+        "price": 1299.99,
+        "CPU model": "Intel Core i7",
+        "Hard disk size": "512 GB"
+      }
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const jsonData = pm.response.json();
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response contains an ID", function () {
+          pm.expect(jsonData).to.have.property("id");
+      });
+
+      pm.test("Object name is correct", function () {
+          pm.expect(jsonData.name).to.eql("QA Test Laptop");
+      });
+
+      pm.test("Year is correct", function () {
+          pm.expect(jsonData.data.year).to.eql(2026);
+      });
+
+      pm.test("Price is correct", function () {
+          pm.expect(jsonData.data.price).to.eql(1299.99);
+      });
+
+      pm.test("CPU model is correct", function () {
+          pm.expect(jsonData.data["CPU model"]).to.eql("Intel Core i7");
+      });
+
+      pm.test("Hard disk size is correct", function () {
+          pm.expect(jsonData.data["Hard disk size"]).to.eql("512 GB");
+      });
+
+      // Saving the created object's ID for the next requests
+      pm.collectionVariables.set("object_id", jsonData.id);
+    language: text/javascript
+order: 1790681828516

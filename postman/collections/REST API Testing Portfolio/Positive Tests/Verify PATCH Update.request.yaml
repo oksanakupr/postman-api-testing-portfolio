@@ -1,0 +1,52 @@
+$kind: http-request
+url: https://api.restful-api.dev/collections/qa-portfolio/objects/{{object_id}}
+method: GET
+headers:
+  x-api-key: "{{api_key}}"
+body:
+  type: json
+  content: |-
+    {
+      "name": "QA Test Laptop",
+      "data": {
+        "year": 2026,
+        "price": 1199.99,
+        "CPU model": "Intel Core i7",
+        "Hard disk size": "512 GB"
+      }
+    }
+auth:
+  type: inherit
+  credentials:
+    id: 1140bf8d-3ace-4c5d-856a-75a02bb8b0d6
+scripts:
+  - type: afterResponse
+    code: |-
+      const jsonData = pm.response.json();
+
+      const savedObjectId = pm.collectionVariables.get("object_id");
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Returned object ID is correct", function () {
+          pm.expect(jsonData.id).to.eql(savedObjectId);
+      });
+      pm.test("Object name is correct", function () {
+          pm.expect(jsonData.name).to.eql("QA Test Laptop");
+      });
+      pm.test("Year is correct", function () {
+          pm.expect(jsonData.data.year).to.eql(2026);
+      });
+      pm.test("Price is correct", function () {
+          pm.expect(jsonData.data.price).to.eql(1199.99);
+      });
+      pm.test("CPU model is correct", function () {
+          pm.expect(jsonData.data["CPU model"]).to.eql("Intel Core i7");
+      });
+      pm.test("Hard disk size is correct", function () {
+          pm.expect(jsonData.data["Hard disk size"]).to.eql("512 GB");
+      });
+    language: text/javascript
+order: 3976158648515417

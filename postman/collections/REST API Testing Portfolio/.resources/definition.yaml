@@ -1,0 +1,12 @@
+$kind: collection
+variables:
+  object_id: ""
+auth:
+  - id: 1140bf8d-3ace-4c5d-856a-75a02bb8b0d6
+    type: apikey
+    name: API Key
+    credentials:
+      key: x-api-key
+      value: "{{api_key}}"
+    rules:
+      url: Header

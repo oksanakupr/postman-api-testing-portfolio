@@ -1,0 +1,17 @@
+$kind: http-request
+url: https://api.restful-api.dev/collections/qa-portfolio/objects/{{object_id}}
+method: GET
+headers:
+  x-api-key: "{{api_key}}"
+auth:
+  type: inherit
+  credentials:
+    id: 1140bf8d-3ace-4c5d-856a-75a02bb8b0d6
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 404", function () {
+          pm.response.to.have.status(404);
+      });
+    language: text/javascript
+order: 4491692979272248

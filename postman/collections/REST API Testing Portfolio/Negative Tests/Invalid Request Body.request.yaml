@@ -1,0 +1,30 @@
+$kind: http-request
+url: https://api.restful-api.dev/collections/qa-portfolio/objects
+method: POST
+headers:
+  x-api-key: "{{api_key}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "QA Test Laptop",
+      "data": {
+        "year": 2026,
+scripts:
+  - type: afterResponse
+    code: |
+      const jsonData = pm.response.json();
+
+      pm.test("Status code is 400", function () {
+          pm.response.to.have.status(400);
+      });
+
+      pm.test("Error message is returned", function () {
+          pm.expect(jsonData.error).to.eql("Invalid request body");
+      });
+      pm.test("Response time is below 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+    language: text/javascript
+order: 4419013316756952

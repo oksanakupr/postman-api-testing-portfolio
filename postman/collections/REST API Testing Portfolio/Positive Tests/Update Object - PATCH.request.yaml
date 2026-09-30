@@ -1,0 +1,43 @@
+$kind: http-request
+url: https://api.restful-api.dev/collections/qa-portfolio/objects/{{object_id}}
+method: PATCH
+headers:
+  x-api-key: "{{api_key}}"
+body:
+  type: json
+  content: |-
+    {
+      "data": {
+        "year": 2026,
+        "price": 1199.99,
+        "CPU model": "Intel Core i7",
+        "Hard disk size": "512 GB"
+      }
+    }
+auth:
+  type: inherit
+  credentials:
+    id: 1140bf8d-3ace-4c5d-856a-75a02bb8b0d6
+scripts:
+  - type: afterResponse
+    code: |-
+      const jsonData = pm.response.json();
+      const savedObjectId = pm.collectionVariables.get("object_id");
+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Returned object ID is correct", function () {
+          pm.expect(jsonData.id).to.eql(savedObjectId);
+      });
+
+      pm.test("Price is correct", function () {
+          pm.expect(jsonData.data.price).to.eql(1199.99);
+      });
+
+      pm.test("Object name is correct", function () {
+          pm.expect(jsonData.name).to.eql("QA Test Laptop");
+      });
+    language: text/javascript
+order: 3247987798598810
