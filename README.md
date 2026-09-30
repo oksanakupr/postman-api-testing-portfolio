@@ -1,4 +1,4 @@
-# REST API Testing Portfolio - Postman
+# REST API Testing Portfolio – Postman
 
 ## About the Project
 
@@ -15,30 +15,34 @@ The project uses the RESTful API available at RESTful-API.dev.
 - JSON
 - JavaScript assertions
 - Postman Collection Runner
+- Git & GitHub
 
 ## API Operations Tested
 
 The collection covers the main CRUD operations:
 
-- **POST** — Create an object
-- **GET** — Retrieve an object
-- **PATCH** — Partially update an object
-- **PUT** — Update/replace an object
-- **DELETE** — Delete an object
+- **POST** – Create an object
+- **GET** – Retrieve an object
+- **PATCH** – Partially update an object
+- **PUT** – Update/replace an object
+- **DELETE** – Delete an object
 
-## Positive Test Flow
+## Automated Test Flow
 
-The positive workflow includes:
+The collection executes the following workflow:
 
 1. Create a new object using POST.
 2. Save the returned object ID as a Postman collection variable.
-3. Retrieve the created object using GET.
-4. Validate the returned object data.
-5. Update the object using PATCH.
-6. Verify the PATCH update using GET.
-7. Update the object using PUT.
-8. Delete the object using DELETE.
-9. Verify that the deleted object can no longer be retrieved.
+3. Retrieve and validate the created object using GET.
+4. Update the object using PATCH.
+5. Verify the PATCH update using GET.
+6. Update the object using PUT.
+7. Test missing API key authentication.
+8. Test invalid API key authentication.
+9. Delete the object using DELETE.
+10. Verify that the deleted object returns **404 Not Found**.
+11. Test retrieval of a nonexistent object.
+12. Send malformed JSON and verify **400 Bad Request**.
 
 The generated object ID is saved dynamically:
 
@@ -66,7 +70,7 @@ Postman After-response scripts validate:
 - HTTP status codes
 - Response properties
 - Exact response values
-- Object IDs
+- Dynamically generated object IDs
 - Nested JSON data
 - Data types
 - Error messages
@@ -98,7 +102,7 @@ The real API key is **not stored in this repository**. Requests reference a Post
 {{api_key}}
 ```
 
-Anyone running the project must generate their own API key and create an `api_key` environment variable in Postman.
+Anyone running the project must generate their own API key and configure the `api_key` variable locally in Postman.
 
 ## Project Structure
 
@@ -111,15 +115,32 @@ REST API Testing Portfolio
 │   ├── Update Object - PATCH
 │   ├── Verify PATCH Update
 │   ├── Update Object
+│   ├── Missing API Key
+│   ├── Invalid API Key
 │   ├── Delete Object
 │   └── Verify Object Deleted
 │
 └── Negative Tests
     ├── Nonexistent Object
-    ├── Missing API Key
-    ├── Invalid API Key
     └── Invalid Request Body
 ```
+
+The authentication negative tests are executed before deletion because they use the dynamically created object and therefore require it to still exist.
+
+## Test Run Result
+
+Final Postman Collection Runner execution:
+
+- **47 tests**
+- **47 passed**
+- **0 failed**
+- **0 errors**
+- **1 iteration**
+- Average response time: **275 ms**
+
+All automated tests completed successfully.
+<img width="979" height="741" alt="Screenshot 2026-09-30 at 4 36 35 PM" src="https://github.com/user-attachments/assets/c07805d1-abf4-46de-b8c4-65650e7ba6cc" />
+
 
 ## What I Practiced
 
@@ -138,15 +159,7 @@ Through this project I practiced:
 - Handling JSON and plain-text API responses
 - Basic response-time validation
 - Understanding API rate limiting and HTTP **429 Too Many Requests**
-
-## Running the Project
-
-1. Import the Postman collection.
-2. Create or select a Postman environment.
-3. Add an environment variable named `api_key`.
-4. Generate your own API key from RESTful-API.dev.
-5. Select the environment in Postman.
-6. Run the collection using Postman Collection Runner.
+- Using Git and GitHub for version control
 
 ## Security
 
